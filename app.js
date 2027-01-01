@@ -58,6 +58,44 @@ function showDashboard() {
   document.querySelector(".profile-name strong").textContent = demoProfile.name;
 }
 
+function setSidebarOpen(open) {
+  const isMobile = window.matchMedia("(max-width: 790px)").matches;
+  const sidebar = document.querySelector("#sidebar");
+  const dashboard = document.querySelector("#dashboard-shell");
+  const toggle = document.querySelector("#menu-toggle");
+  const backdrop = document.querySelector("#sidebar-backdrop");
+  if (isMobile) {
+    const wasOpen = sidebar.classList.contains("open");
+    sidebar.classList.remove("collapsed");
+    dashboard.classList.remove("sidebar-collapsed");
+    sidebar.classList.toggle("open", open);
+    sidebar.inert = !open;
+    backdrop.hidden = !open;
+    toggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+    toggle.title = open ? "Close navigation" : "Open navigation";
+    toggle.textContent = open ? "×" : "☰";
+    if (wasOpen && !open) toggle.focus({ preventScroll: true });
+  } else {
+    sidebar.classList.remove("open");
+    sidebar.inert = false;
+    sidebar.classList.toggle("collapsed", !open);
+    dashboard.classList.toggle("sidebar-collapsed", !open);
+    backdrop.hidden = true;
+    toggle.setAttribute("aria-label", open ? "Collapse navigation" : "Expand navigation");
+    toggle.title = open ? "Collapse navigation" : "Expand navigation";
+    toggle.textContent = "☰";
+  }
+  toggle.setAttribute("aria-expanded", String(open));
+}
+
+function closeMobileSidebar() {
+  if (window.matchMedia("(max-width: 790px)").matches) setSidebarOpen(false);
+}
+
+const sidebarMedia = window.matchMedia("(max-width: 790px)");
+setSidebarOpen(!sidebarMedia.matches);
+sidebarMedia.addEventListener("change", () => setSidebarOpen(!sidebarMedia.matches));
+
 document.querySelector("#signup-tab").addEventListener("click", () => setAuthMode("signup"));
 document.querySelector("#login-tab").addEventListener("click", () => setAuthMode("login"));
 document.querySelector("#auth-form").addEventListener("submit", (event) => {
@@ -283,7 +321,7 @@ document.querySelectorAll("[data-focus-assistant]").forEach((button) => {
   button.addEventListener("click", () => {
     document.querySelector("#assistant-question").focus();
     document.querySelector("#assistant").scrollIntoView({ behavior: "smooth", block: "center" });
-    document.querySelector("#sidebar").classList.remove("open");
+    closeMobileSidebar();
   });
 });
 document.querySelector("#view-all").addEventListener("click", () => {
@@ -292,7 +330,36 @@ document.querySelector("#view-all").addEventListener("click", () => {
   renderTransactions();
   document.querySelector("#transactions").scrollIntoView({ behavior: "smooth", block: "start" });
 });
-document.querySelector("#menu-toggle").addEventListener("click", () => document.querySelector("#sidebar").classList.toggle("open"));
+document.querySelectorAll("#sidebar .nav-link").forEach((link) => {
+  link.addEventListener("click", (event) => {
+    const target = link.hash ? document.querySelector(link.hash) : null;
+    if (!target) {
+      event.preventDefault();
+      showToast("Settings are not available in this demo yet.");
+      closeMobileSidebar();
+      return;
+    }
+    document.querySelectorAll("#sidebar .nav-link").forEach((item) => {
+      item.classList.toggle("active", item === link);
+      if (item === link) item.setAttribute("aria-current", "page");
+      else item.removeAttribute("aria-current");
+    });
+    document.querySelector(".breadcrumb strong").textContent = link.querySelector(".nav-label").textContent;
+    closeMobileSidebar();
+  });
+});
+document.querySelector("#menu-toggle").addEventListener("click", () => {
+  const isMobile = window.matchMedia("(max-width: 790px)").matches;
+  const currentlyOpen = isMobile
+    ? document.querySelector("#sidebar").classList.contains("open")
+    : !document.querySelector("#sidebar").classList.contains("collapsed");
+  setSidebarOpen(!currentlyOpen);
+});
+document.querySelector("#sidebar-close").addEventListener("click", () => setSidebarOpen(false));
+document.querySelector("#sidebar-backdrop").addEventListener("click", () => setSidebarOpen(false));
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && window.matchMedia("(max-width: 790px)").matches) setSidebarOpen(false);
+});
 document.querySelector(".dismiss-tip").addEventListener("click", () => document.querySelector(".tip-card").remove());
 
 renderTransactions();
