@@ -118,6 +118,7 @@
         </div>
         <nav class="main-nav" aria-label="Main navigation">
           <a class="nav-link active" href="#overview" aria-current="page" title="Overview"><span class="nav-icon">◫</span><span class="nav-label">Overview</span></a>
+          <a class="nav-link" href="#wallet" title="Wallet"><span class="nav-icon">▣</span><span class="nav-label">Wallet</span></a>
           <a class="nav-link" href="#transactions" title="Transactions"><span class="nav-icon">↔</span><span class="nav-label">Transactions</span></a>
           <a class="nav-link" href="#payments" title="Payments"><span class="nav-icon">◉</span><span class="nav-label">Payments</span><span class="nav-count">2</span></a>
           <a class="nav-link" href="#insights" title="Insights"><span class="nav-icon">⌁</span><span class="nav-label">Insights</span></a>
@@ -158,6 +159,40 @@
               <p class="subheading">Here's what's happening with your business today.</p>
             </div>
             <button class="date-button" type="button"><span>▦</span> This month <span class="chevron">⌄</span></button>
+          </section>
+
+          <section class="section-card wallets-section" id="wallet" aria-labelledby="wallet-title">
+            <div class="section-heading wallet-heading">
+              <div><h2 id="wallet-title">Your wallets</h2><p>Keep an eye on your business currencies</p></div>
+              <span class="wallet-demo-tag">DEMO BALANCES</span>
+            </div>
+            <div class="wallet-grid">
+              <article class="wallet-card primary-wallet">
+                <div class="wallet-card-top"><span class="wallet-currency-icon aed-icon">د.إ</span><span class="primary-tag">PRIMARY</span></div>
+                <p class="wallet-currency-name">AED <span>UAE dirham</span></p>
+                <strong class="wallet-amount">248,560.75 <small>AED</small></strong>
+                <p class="wallet-availability"><span></span> Available balance</p>
+              </article>
+              <article class="wallet-card">
+                <div class="wallet-card-top"><span class="wallet-currency-icon usd-icon">$</span><span class="wallet-region">🇺🇸</span></div>
+                <p class="wallet-currency-name">USD <span>US dollar</span></p>
+                <strong class="wallet-amount">12,480.00 <small>USD</small></strong>
+                <p class="wallet-availability"><span></span> Available balance</p>
+              </article>
+              <article class="wallet-card">
+                <div class="wallet-card-top"><span class="wallet-currency-icon eur-icon">€</span><span class="wallet-region">🇪🇺</span></div>
+                <p class="wallet-currency-name">EUR <span>Euro</span></p>
+                <strong class="wallet-amount">4,250.00 <small>EUR</small></strong>
+                <p class="wallet-availability"><span></span> Available balance</p>
+              </article>
+              <article class="wallet-card">
+                <div class="wallet-card-top"><span class="wallet-currency-icon gbp-icon">£</span><span class="wallet-region">🇬🇧</span></div>
+                <p class="wallet-currency-name">GBP <span>British pound</span></p>
+                <strong class="wallet-amount">2,180.00 <small>GBP</small></strong>
+                <p class="wallet-availability"><span></span> Available balance</p>
+              </article>
+            </div>
+            <p class="wallets-disclaimer">Illustrative balances only. No real wallets or bank accounts are connected.</p>
           </section>
 
           <section class="dashboard-grid" aria-label="Business overview">

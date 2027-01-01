@@ -1,6 +1,6 @@
 # Zenda AI — Dubai business finance concept
 
-A responsive, dependency-free dashboard prototype for Dubai-based businesses managing AED balances, international payment previews, incoming payment requests, and simple finance questions. The sign-up flow includes a five-question discovery survey; a login option provides demo access.
+A responsive, dependency-free dashboard prototype for Dubai-based businesses managing AED and foreign-currency wallet balances, international payment previews, incoming payment requests, and simple finance questions. The sign-up flow includes a five-question discovery survey; a login option provides demo access.
 
 ## Run locally
 
