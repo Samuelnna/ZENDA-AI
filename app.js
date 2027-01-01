@@ -16,6 +16,106 @@ let currentFilter = "all";
 let modalMode = "send";
 let balanceHidden = false;
 let toastTimer;
+let authMode = "signup";
+let demoProfile = { name: "Amira", business: "Northstar Studio" };
+
+function setAuthMode(mode) {
+  authMode = mode;
+  const isSignup = mode === "signup";
+  document.querySelectorAll(".signup-only").forEach((field) => {
+    field.hidden = !isSignup;
+    field.querySelector("input").required = isSignup;
+  });
+  document.querySelector("#auth-title").textContent = isSignup ? "Create your account" : "Welcome back";
+  document.querySelector("#auth-subtitle").textContent = isSignup
+    ? "Get started with a few details. It only takes a minute."
+    : "Log in to explore your Zenda business dashboard.";
+  document.querySelector("#auth-submit").innerHTML = isSignup
+    ? 'Continue to a few questions <span>→</span>'
+    : 'Log in to demo <span>→</span>';
+  document.querySelector("#auth-password").autocomplete = isSignup ? "new-password" : "current-password";
+  document.querySelector("#auth-login-note").hidden = isSignup;
+  document.querySelector("#signup-tab").classList.toggle("selected", isSignup);
+  document.querySelector("#login-tab").classList.toggle("selected", !isSignup);
+  document.querySelector("#signup-tab").setAttribute("aria-selected", String(isSignup));
+  document.querySelector("#login-tab").setAttribute("aria-selected", String(!isSignup));
+}
+
+function showSurvey() {
+  document.querySelector("#auth-form-view").hidden = true;
+  document.querySelector("#survey-view").hidden = false;
+  document.querySelector("#discovery-channel").focus();
+}
+
+function showDashboard() {
+  document.querySelector("#auth-screen").hidden = true;
+  document.querySelector("#dashboard-shell").hidden = false;
+  document.querySelector(".welcome-row h1").innerHTML = `Good morning, ${escapeHtml(demoProfile.name)} <span class="wave">✳</span>`;
+  document.querySelector(".workspace-name strong").textContent = demoProfile.business;
+  document.querySelector(".workspace-icon").textContent = demoProfile.business.slice(0, 1).toUpperCase();
+  const initials = demoProfile.name.split(/\s+/).map((part) => part[0]).join("").slice(0, 2).toUpperCase();
+  document.querySelectorAll(".profile-avatar,.top-avatar").forEach((avatar) => { avatar.textContent = initials; });
+  document.querySelector(".profile-name strong").textContent = demoProfile.name;
+}
+
+document.querySelector("#signup-tab").addEventListener("click", () => setAuthMode("signup"));
+document.querySelector("#login-tab").addEventListener("click", () => setAuthMode("login"));
+document.querySelector("#auth-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  if (!form.reportValidity()) return;
+  if (authMode === "signup") {
+    const name = document.querySelector("#auth-name").value.trim();
+    const business = document.querySelector("#auth-business").value.trim();
+    if (!name || !business) return;
+    demoProfile = { name: name.split(/\s+/)[0], business };
+    form.reset();
+    showSurvey();
+  } else {
+    const savedSurvey = localStorage.getItem("zenda-discovery-survey");
+    form.reset();
+    if (savedSurvey) showDashboard();
+    else showSurvey();
+  }
+});
+
+document.querySelector("#survey-back").addEventListener("click", () => {
+  document.querySelector("#survey-view").hidden = true;
+  document.querySelector("#auth-form-view").hidden = false;
+  document.querySelector("#auth-email").focus();
+});
+document.querySelectorAll('input[name="wasReferred"]').forEach((radio) => {
+  radio.addEventListener("change", () => {
+    const referred = document.querySelector('input[name="wasReferred"]:checked')?.value === "Yes";
+    document.querySelector("#referral-detail").hidden = !referred;
+    document.querySelector("#referrer-name").required = referred;
+  });
+});
+document.querySelectorAll('input[name="lookingFor"]').forEach((checkbox) => {
+  checkbox.addEventListener("change", () => {
+    const hasSelection = document.querySelector('input[name="lookingFor"]:checked') !== null;
+    document.querySelector("#looking-error").hidden = hasSelection;
+  });
+});
+document.querySelector("#survey-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const lookingFor = [...form.querySelectorAll('input[name="lookingFor"]:checked')].map((input) => input.value);
+  if (lookingFor.length === 0) {
+    document.querySelector("#looking-error").hidden = false;
+    form.querySelector('input[name="lookingFor"]').focus();
+    return;
+  }
+  if (!form.reportValidity()) return;
+  const answers = Object.fromEntries(new FormData(form));
+  answers.lookingFor = lookingFor;
+  try {
+    localStorage.setItem("zenda-discovery-survey", JSON.stringify(answers));
+  } catch {
+    showToast("Couldn't save answers in this browser. You can still explore the demo.");
+  }
+  showDashboard();
+});
 
 function renderTransactions() {
   const visible = transactions.filter((item) => currentFilter === "all" || item.type === currentFilter);

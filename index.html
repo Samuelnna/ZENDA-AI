@@ -9,7 +9,100 @@
     <link rel="stylesheet" href="styles.css">
   </head>
   <body>
-    <div class="app-shell">
+    <main class="auth-screen" id="auth-screen">
+      <a class="brand auth-brand" href="#" aria-label="Zenda home"><span class="brand-mark">z</span><span>zenda</span></a>
+      <div class="auth-layout">
+        <section class="auth-intro">
+          <span class="auth-kicker"><span>✳</span> BUSINESS FINANCE, MADE CLEAR</span>
+          <h1>Make every<br>move <em>count.</em></h1>
+          <p>International business payments, clearer cash flow, and a little help from AI. Built for businesses in Dubai.</p>
+          <div class="auth-highlights">
+            <div><span>↗</span><strong>Move money across borders</strong></div>
+            <div><span>◈</span><strong>See your business in AED</strong></div>
+            <div><span>✳</span><strong>Make sense of your finances</strong></div>
+          </div>
+          <div class="auth-art" aria-hidden="true"><div class="auth-art-ring"></div><div class="auth-art-ring second"></div><span>z</span><i></i><b></b></div>
+          <small class="auth-demo-note">Zenda is a product concept. All account and payment activity is demo-only.</small>
+        </section>
+
+        <section class="auth-panel" id="auth-panel" aria-live="polite">
+          <div class="auth-form-view" id="auth-form-view">
+            <div class="auth-mobile-brand"><span class="brand-mark">z</span><span>zenda</span></div>
+            <p class="eyebrow">YOUR BUSINESS, IN BETTER SHAPE</p>
+            <h2 id="auth-title">Create your account</h2>
+            <p class="auth-subtitle" id="auth-subtitle">Get started with a few details. It only takes a minute.</p>
+            <div class="auth-tabs" role="tablist" aria-label="Account access">
+              <button type="button" class="auth-tab selected" id="signup-tab" role="tab" aria-selected="true">Sign up</button>
+              <button type="button" class="auth-tab" id="login-tab" role="tab" aria-selected="false">Log in</button>
+            </div>
+            <form id="auth-form">
+              <div class="form-field signup-only"><label for="auth-name">Your name</label><input id="auth-name" name="name" autocomplete="name" placeholder="e.g. Amira Malik" required></div>
+              <div class="form-field signup-only"><label for="auth-business">Business name</label><input id="auth-business" name="business" autocomplete="organization" placeholder="e.g. Northstar Studio" required></div>
+              <div class="form-field"><label for="auth-email">Work email</label><input id="auth-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required></div>
+              <div class="form-field"><label for="auth-password">Password</label><input id="auth-password" name="password" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required></div>
+              <p class="auth-login-note" id="auth-login-note" hidden>Demo access only. Use any valid email and an 8-character password.</p>
+              <button class="auth-submit" type="submit" id="auth-submit">Continue to a few questions <span>→</span></button>
+            </form>
+            <p class="auth-terms">By continuing, you agree to our <a href="#terms">Terms</a> and <a href="#privacy">Privacy Policy</a>.</p>
+            <p class="auth-security">Demo prototype · No account is created and credentials aren't saved.</p>
+          </div>
+
+          <div class="survey-view" id="survey-view" hidden>
+            <button type="button" class="survey-back" id="survey-back">← Back to sign in</button>
+            <p class="eyebrow">A QUICK INTRODUCTION</p>
+            <h2>How did you find us?</h2>
+            <p class="auth-subtitle">Five quick questions help us understand what brought you to Zenda.</p>
+            <div class="survey-progress"><span id="survey-progress-fill"></span></div>
+            <form id="survey-form">
+              <fieldset class="survey-question">
+                <legend><span>01</span> How did you first hear about Zenda?</legend>
+                <select id="discovery-channel" name="discoveryChannel" required>
+                  <option value="" selected disabled>Choose one</option>
+                  <option>Google or another search engine</option><option>Social media</option><option>Friend or business colleague</option>
+                  <option>Business event or community</option><option>Online advertisement</option><option>Article, newsletter, or podcast</option><option>Other</option>
+                </select>
+              </fieldset>
+              <div class="survey-question">
+                <label for="discovery-source"><span>02</span> Which site, platform, event, or person?</label>
+                <input id="discovery-source" name="discoverySource" placeholder="For example, LinkedIn or a colleague's name" required maxlength="100">
+              </div>
+              <fieldset class="survey-question">
+                <legend><span>03</span> Did someone specifically refer you?</legend>
+                <div class="choice-row">
+                  <label class="choice-card"><input type="radio" name="wasReferred" value="Yes" required><span>Yes</span></label>
+                  <label class="choice-card"><input type="radio" name="wasReferred" value="No"><span>No</span></label>
+                </div>
+                <div class="referral-detail" id="referral-detail" hidden>
+                  <label class="sr-only" for="referrer-name">Who referred you?</label>
+                    <input id="referrer-name" name="referrerName" placeholder="Who referred you?" maxlength="100">
+                </div>
+              </fieldset>
+              <fieldset class="survey-question">
+                <legend><span>04</span> What were you looking for? <small>Select all that apply</small></legend>
+                <div class="checkbox-grid">
+                  <label class="choice-card"><input type="checkbox" name="lookingFor" value="International payments"><span>International payments</span></label>
+                  <label class="choice-card"><input type="checkbox" name="lookingFor" value="Currency exchange"><span>Currency exchange</span></label>
+                  <label class="choice-card"><input type="checkbox" name="lookingFor" value="Business account"><span>Business account</span></label>
+                  <label class="choice-card"><input type="checkbox" name="lookingFor" value="Finance insights"><span>Finance insights</span></label>
+                </div>
+                <p class="survey-error" id="looking-error" hidden>Please select at least one.</p>
+              </fieldset>
+              <fieldset class="survey-question">
+                <legend><span>05</span> What most influenced your decision to sign up?</legend>
+                <select id="signup-motivation" name="signupMotivation" required>
+                  <option value="" selected disabled>Choose one</option>
+                  <option>Simple international payments</option><option>Transparent exchange rates</option><option>Built for Dubai businesses</option>
+                  <option>AI-powered finance insights</option><option>Recommendation from someone I trust</option><option>Other</option>
+                </select>
+              </fieldset>
+              <button class="auth-submit survey-submit" type="submit">Finish and explore Zenda <span>→</span></button>
+            </form>
+            <p class="auth-security">Your answers stay in this browser demo; nothing is sent to a server.</p>
+          </div>
+        </section>
+      </div>
+    </main>
+    <div class="app-shell" id="dashboard-shell" hidden>
       <aside class="sidebar" id="sidebar">
         <a class="brand" href="#" aria-label="Zenda home">
           <span class="brand-mark">z</span><span>zenda</span>

@@ -78,3 +78,117 @@ h1,h2,p { margin-top: 0; }.welcome-row h1 { font: 700 25px "Manrope", "Segoe UI"
 @media (max-width: 1050px) { .sidebar { width: 220px; }.main-content { width: calc(100% - 220px); margin-left: 220px; }.topbar { padding: 0 25px; }.page-content { padding: 27px 25px 18px; }.dashboard-grid { grid-template-columns: minmax(0, 1.2fr) minmax(270px, .9fr); gap: 13px; }.balance-card { padding-left: 18px; padding-right: 18px; }.balance-line strong { font-size: 26px; }.balance-footer { gap: 16px; }.action-card { gap: 7px; padding: 0 8px; } }
 @media (max-width: 790px) { .sidebar { transform: translateX(-100%); transition: transform .2s; box-shadow: 8px 0 20px #18352714; }.sidebar.open { transform: translateX(0); }.main-content { width: 100%; margin-left: 0; }.mobile-menu { display: block; }.topbar { height: 57px; padding: 0 18px; }.breadcrumb { margin-right: auto; margin-left: 11px; }.topbar-actions { gap: 13px; }.page-content { padding: 25px 18px 17px; }.dashboard-grid { grid-template-columns: 1fr; gap: 16px; }.side-column { grid-template-columns: 1fr 1fr; align-items: start; }.assistant-card { grid-row: span 2; }.tip-card { min-height: 80px; }.balance-graphic { right: 11px; } }
 @media (max-width: 560px) { .page-content { padding: 22px 13px 15px; }.welcome-row { align-items: flex-start; gap: 10px; }.welcome-row h1 { font-size: 20px; }.subheading { max-width: 235px; line-height: 1.5; }.date-button { font-size: 0; gap: 4px; padding: 0 8px; flex: 0 0 auto; }.date-button span:first-child { font-size: 14px; }.date-button .chevron { font-size: 12px; }.balance-card { padding: 18px 14px 0; min-height: 183px; }.balance-line strong { font-size: 25px; }.balance-graphic { right: -17px; opacity: .5; }.balance-footer { gap: 14px; }.balance-footer>div { gap: 5px; }.balance-footer strong { font-size: 9px; }.balance-period { display: none; }.quick-actions { gap: 7px; }.action-card { height: 61px; gap: 6px; padding: 0 7px; }.action-card strong { font-size: 9px; }.action-card small { font-size: 7px; }.action-icon { width: 26px; height: 26px; flex: 0 0 26px; }.action-arrow { font-size: 11px; }.side-column { grid-template-columns: 1fr; }.assistant-card { grid-row: auto; }.tip-card { min-height: 0; }.page-footer { gap: 12px; flex-direction: column; }.demo-badge { font-size: 7px; }.topbar-actions { gap: 10px; }.top-avatar { display: none; }.transactions-table td { padding: 8px 0; }.transactions-table th { font-size: 7px; }.transaction-name { gap: 5px; }.transaction-logo { width: 23px; height: 23px; }.transaction-name-text strong { font-size: 8px; }.payment-modal { padding: 23px 18px 18px; } }
+
+/* Sign-in flow */
+.app-shell[hidden], .auth-screen[hidden], .auth-form-view[hidden], .survey-view[hidden], .auth-panel [hidden] { display: none !important; }
+.auth-screen { min-height: 100vh; padding: 23px clamp(22px, 6vw, 88px); background: #fff; }
+.auth-brand { width: max-content; }
+.auth-layout { width: min(1120px, 100%); min-height: calc(100vh - 92px); margin: 0 auto; display: grid; grid-template-columns: minmax(0, .95fr) minmax(420px, .85fr); align-items: center; gap: clamp(35px, 8vw, 110px); }
+.auth-intro { position: relative; align-self: stretch; display: flex; flex-direction: column; justify-content: center; overflow: hidden; padding: 50px 0 44px; }
+.auth-kicker { color: #638171; font-size: 12px; letter-spacing: 1.3px; font-weight: 700; }
+.auth-kicker span { margin-right: 7px; color: #d9974d; font-size: 16px; }
+.auth-intro h1 { position: relative; z-index: 1; margin: 21px 0 13px; font: 800 clamp(47px, 5.2vw, 72px)/1.08 "Manrope", "Segoe UI", Arial, sans-serif; letter-spacing: -3.4px; }
+.auth-intro h1 em { color: #39745e; font-style: normal; }
+.auth-intro>p { max-width: 420px; color: #737f78; font-size: 17px; line-height: 1.65; }
+.auth-highlights { display: grid; gap: 18px; margin-top: 24px; }
+.auth-highlights div { display: flex; gap: 13px; align-items: center; font-size: 15px; color: #46534b; }
+.auth-highlights div span { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: #eff5f0; color: #40795f; font-size: 18px; }
+.auth-art { position: absolute; right: 6%; bottom: 11%; width: 190px; height: 155px; opacity: .8; }
+.auth-art-ring { position: absolute; left: 25px; top: 28px; width: 135px; height: 75px; border: 1px solid #d5e7db; border-radius: 50%; transform: rotate(-24deg); }
+.auth-art-ring.second { transform: rotate(28deg); width: 152px; height: 95px; left: 15px; top: 17px; }
+.auth-art>span { position: absolute; left: 72px; top: 42px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 15px; background: #39745e; color: #fff; font: 800 29px "Manrope", sans-serif; }
+.auth-art i,.auth-art b { position: absolute; width: 9px; height: 9px; border-radius: 50%; background: #dba363; top: 19px; right: 36px; }.auth-art b { width: 6px; height: 6px; background: #80ae90; top: 108px; left: 19px; }
+.auth-demo-note { position: absolute; bottom: 19px; left: 0; color: #97a19b; font-size: 11px; }
+.auth-panel { width: 100%; max-width: 470px; justify-self: end; border: 1px solid #edf1ed; border-radius: 16px; background: #fff; padding: clamp(25px, 4vw, 39px); box-shadow: 0 16px 55px #1835270b; }
+.auth-form-view>.eyebrow,.survey-view>.eyebrow { font-size: 11px; color: #6a8a76; margin-bottom: 10px; }
+.auth-panel h2 { font: 750 29px/1.2 "Manrope", "Segoe UI", Arial, sans-serif; letter-spacing: -.8px; margin: 0 0 8px; }
+.auth-subtitle { color: #78847d; font-size: 14px; line-height: 1.6; margin-bottom: 20px; }
+.auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; background: #f3f6f3; border-radius: 8px; margin: 20px 0; }
+.auth-tab { padding: 9px; border: 0; border-radius: 6px; color: #78847d; background: transparent; font-size: 14px; font-weight: 600; }
+.auth-tab.selected { color: #2f725b; background: #fff; box-shadow: 0 1px 4px #203c2e12; }
+.auth-panel .form-field { gap: 7px; margin-bottom: 15px; }
+.auth-panel .form-field label { color: #48564e; font-size: 13px; }
+.auth-panel .form-field input,.survey-question input,.survey-question select { height: 45px; border: 1px solid #dfe7e1; border-radius: 7px; padding: 0 12px; color: #35423a; font-size: 14px; outline: 0; background: white; }
+.auth-panel .form-field input:focus,.survey-question input:focus,.survey-question select:focus { border-color: #77a88b; box-shadow: 0 0 0 3px #eaf3ee; }
+.auth-panel input::placeholder,.survey-question input::placeholder { color: #a4ada7; }
+.auth-login-note { padding: 10px 12px; color: #72582f; background: #fcf7ed; border-radius: 6px; font-size: 12px; line-height: 1.5; }
+.auth-submit { width: 100%; height: 47px; display: flex; justify-content: center; align-items: center; gap: 8px; border: 0; border-radius: 7px; background: #2f725b; color: white; font-size: 14px; font-weight: 700; transition: background .15s, transform .15s; }
+.auth-submit:hover { background: #245c46; transform: translateY(-1px); }
+.auth-terms,.auth-security { color: #8d9991; font-size: 11px; line-height: 1.6; text-align: center; margin: 15px 0 0; }
+.auth-terms a { color: #39745e; text-decoration: underline; text-underline-offset: 2px; }
+.auth-security { color: #a0aaa3; font-size: 10px; margin-top: 8px; }
+.auth-mobile-brand { display: none; }
+.survey-view { max-height: calc(100vh - 140px); overflow-y: auto; }
+.survey-back { margin: 0 0 22px; padding: 0; border: 0; color: #527862; background: none; font-size: 13px; font-weight: 600; }
+.survey-view .auth-subtitle { margin-bottom: 13px; }
+.survey-progress { height: 5px; border-radius: 9px; background: #edf2ee; overflow: hidden; margin: 0 0 19px; }
+.survey-progress span { display: block; width: 100%; height: 100%; background: #74a586; border-radius: inherit; }
+.survey-question { padding: 0; margin: 0 0 16px; border: 0; min-width: 0; }
+.survey-question legend,.survey-question>label:not(.choice-card) { display: block; width: 100%; margin-bottom: 8px; color: #3d4a42; font-size: 13px; font-weight: 650; }
+.survey-question legend>span,.survey-question>label>span:first-child { margin-right: 7px; color: #679076; font-size: 11px; font-weight: 700; }
+.survey-question legend small { color: #929d95; font-size: 10px; font-weight: 400; }
+.survey-question select,.survey-question>input { display: block; width: 100%; }
+.choice-row { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+.choice-card { display: flex; gap: 8px; align-items: center; min-height: 39px; border: 1px solid #e4eae5; border-radius: 6px; padding: 7px 10px; color: #5f6d64; cursor: pointer; font-size: 12px; }
+.choice-card:has(input:checked) { border-color: #78a58a; background: #f0f6f1; color: #315f47; }
+.choice-card input { accent-color: #39745e; margin: 0; }
+.referral-detail { margin-top: 9px; }.referral-detail[hidden] { display: none; }.referral-detail input { width: 100%; height: 45px; border: 1px solid #dfe7e1; border-radius: 7px; padding: 0 12px; color: #35423a; font-size: 14px; outline: 0; background: white; }
+.checkbox-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.survey-error { margin: 6px 0 0; color: #b24636; font-size: 11px; }
+.survey-submit { margin-top: 5px; }
+.survey-view .auth-security { margin: 10px 0 0; }
+
+/* Increase dashboard typography for comfortable reading. */
+body { font-size: 15px; }
+.workspace-label,.eyebrow { font-size: 11px; }
+.workspace-name strong,.profile-name strong,.help-card strong { font-size: 13px; }
+.workspace-name small,.profile-name small,.help-card p,.help-link { font-size: 12px; }
+.nav-link { font-size: 14px; height: 43px; }
+.nav-count,.demo-badge,.breadcrumb,.date-button { font-size: 11px; }
+.welcome-row h1 { font-size: 29px; }
+.subheading { font-size: 14px; }
+.card-label { font-size: 11px; }
+.balance-note,.balance-footer small,.balance-period { font-size: 12px; }
+.balance-footer strong { font-size: 13px; }
+.action-card strong { font-size: 13px; }
+.action-card small { font-size: 11px; }
+.section-heading h2,.assistant-heading h2 { font-size: 16px; }
+.section-heading p,.text-button,.filter-chip { font-size: 12px; }
+.transactions-table th { font-size: 10px; }
+.transactions-table td,.transaction-name-text strong { font-size: 12px; }
+.transaction-name-text small,.status-pill { font-size: 10px; }
+.assistant-heading p,.assistant-insight p,.chat-bubble,.assistant-input input { font-size: 12px; }
+.insight-label,.insight-date,.insight-action { font-size: 10px; }
+.assistant-disclaimer,.fx-disclaimer,.tip-card p,.live-label { font-size: 10px; }
+.fx-currency strong,.fx-rate { font-size: 12px; }
+.fx-currency small,.fx-change,.tip-card strong { font-size: 11px; }
+.page-footer { font-size: 11px; }
+.payment-modal h2 { font-size: 21px; }
+.modal-description,.form-field label,.form-field input,.form-field select,.submit-payment { font-size: 13px; }
+.quote-box { font-size: 12px; }.quote-box small,.form-disclaimer { font-size: 10px; }
+.toast { font-size: 13px; }
+@media (max-width: 1100px) { .auth-layout { gap: 34px; grid-template-columns: minmax(0, .8fr) minmax(390px, 1fr); }.auth-art { opacity: .4; right: -7%; } }
+@media (max-width: 760px) {
+  .auth-screen { padding: 17px 16px 30px; background: #f7f9f6; }
+  .auth-brand,.auth-intro { display: none; }
+  .auth-layout { min-height: calc(100vh - 47px); display: flex; justify-content: center; }
+  .auth-panel { max-width: 500px; padding: 25px 22px; }
+  .auth-mobile-brand { display: flex; align-items: center; gap: 9px; margin-bottom: 25px; font: 800 23px "Manrope",sans-serif; letter-spacing: -1px; }
+  .auth-intro h1 { font-size: 46px; }
+  .survey-view { max-height: none; }
+}
+@media (max-width: 560px) {
+  .welcome-row h1 { font-size: 23px; }
+  .overview-column { grid-template-columns: minmax(0, 1fr); }
+  .action-card strong { font-size: 11px; }
+  .action-card small { font-size: 10px; }
+  .transactions-table th { font-size: 9px; }
+  .transactions-table td,.transaction-name-text strong { font-size: 11px; }
+  .transaction-name-text small,.status-pill { font-size: 9px; }
+  .balance-footer small { font-size: 10px; }
+  .balance-footer strong { font-size: 11px; }
+  .auth-panel { padding: 22px 17px; }
+  .auth-panel h2 { font-size: 26px; }
+  .auth-intro>p { font-size: 15px; }
+  .checkbox-grid { grid-template-columns: 1fr; }
+}
