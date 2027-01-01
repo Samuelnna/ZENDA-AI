@@ -1,0 +1,198 @@
+"use strict";
+
+const rates = { USD: 3.6725, GBP: 4.6658, EUR: 3.9281, INR: 0.0441 };
+const transactions = [
+  { name: "Atlas Digital LLC", detail: "International transfer · USD", date: "24 Jun, 2024", status: "Completed", amount: "− AED 8,450.00", type: "sent", symbol: "A", color: "#e9effb", ink: "#647db3" },
+  { name: "Lumen Creative", detail: "Client payment · AED", date: "23 Jun, 2024", status: "Completed", amount: "+ AED 12,800.00", type: "received", symbol: "L", color: "#f7e9ef", ink: "#aa6e87" },
+  { name: "Cloudline Software", detail: "Monthly subscription · USD", date: "22 Jun, 2024", status: "Pending", amount: "− AED 1,285.38", type: "sent", symbol: "C", color: "#e7f2ef", ink: "#538878" },
+  { name: "Northstar Supply Co.", detail: "Supplier payment · GBP", date: "20 Jun, 2024", status: "Completed", amount: "− AED 4,120.00", type: "sent", symbol: "N", color: "#f7efe0", ink: "#ad884e" },
+  { name: "Brightworks FZE", detail: "Invoice #BW-2048 · AED", date: "19 Jun, 2024", status: "Completed", amount: "+ AED 6,250.00", type: "received", symbol: "B", color: "#eeeafb", ink: "#8170ad" }
+];
+
+const list = document.querySelector("#transaction-list");
+const emptyState = document.querySelector("#empty-state");
+const formatAed = (amount) => `AED ${Number(amount).toLocaleString("en-AE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+let currentFilter = "all";
+let modalMode = "send";
+let balanceHidden = false;
+let toastTimer;
+
+function renderTransactions() {
+  const visible = transactions.filter((item) => currentFilter === "all" || item.type === currentFilter);
+  list.innerHTML = visible.map((item) => `
+    <tr>
+      <td><div class="transaction-name"><span class="transaction-logo" style="background:${item.color};color:${item.ink}">${item.symbol}</span>
+        <span class="transaction-name-text"><strong>${escapeHtml(item.name)}</strong><small>${escapeHtml(item.detail)}</small></span></div></td>
+      <td>${escapeHtml(item.date)}</td>
+      <td><span class="status-pill ${item.status === "Pending" ? "status-pending" : "status-completed"}">${item.status}</span></td>
+      <td class="amount-cell ${item.type === "received" ? "incoming" : ""}">${escapeHtml(item.amount)}</td>
+    </tr>`).join("");
+  emptyState.hidden = visible.length > 0;
+}
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
+}
+
+function showToast(message) {
+  const toast = document.querySelector("#toast");
+  toast.textContent = message;
+  toast.classList.add("visible");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("visible"), 3200);
+}
+
+function updateQuote() {
+  const amount = Number(document.querySelector("#amount").value);
+  const currency = document.querySelector("#currency").value;
+  document.querySelector("#quote-value").textContent = Number.isFinite(amount) && amount > 0
+    ? formatAed(amount * rates[currency])
+    : "—";
+}
+
+function openModal(mode) {
+  modalMode = mode;
+  const isSend = mode === "send";
+  document.querySelector("#modal-symbol").textContent = isSend ? "↗" : "↙";
+  document.querySelector("#modal-title").textContent = isSend ? "Send an international payment" : "Request an international payment";
+  document.querySelector("#modal-description").textContent = isSend
+    ? "Preview a cross-border business payment. Nothing will be sent."
+    : "Create a demo payment request for a client. No invoice or message will be sent.";
+  document.querySelector("#submit-payment").innerHTML = isSend ? 'Preview payment <span>→</span>' : 'Create demo request <span>→</span>';
+  document.querySelector("#beneficiary").previousElementSibling.textContent = isSend ? "Business or recipient" : "Client or business";
+  document.querySelector("#email-field").hidden = !isSend;
+  document.querySelector("#quote-box").hidden = !isSend;
+  document.querySelector("#modal-backdrop").hidden = false;
+  document.querySelector("#beneficiary").focus();
+}
+
+function addAssistantMessage(text, kind) {
+  const row = document.createElement("div");
+  row.className = `chat-row ${kind}`;
+  if (kind === "user") {
+    const bubble = document.createElement("div");
+    bubble.className = "chat-bubble";
+    bubble.textContent = text;
+    row.append(bubble);
+  } else {
+    const avatar = document.createElement("span");
+    avatar.className = "chat-avatar";
+    avatar.textContent = "✳";
+    const bubble = document.createElement("div");
+    bubble.className = "chat-bubble";
+    bubble.textContent = text;
+    row.append(avatar, bubble);
+  }
+  const chat = document.querySelector("#chat-messages");
+  chat.append(row);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function assistantReply(question) {
+  const text = question.toLowerCase();
+  if (text.includes("cash flow") || text.includes("spend") || text.includes("outgoing")) {
+    return "Based on this demo data, AED 32,180.50 has gone out this month and AED 84,250.00 has come in. Outgoing payments are 18% lower than the same point last month.";
+  }
+  if (text.includes("balance") || text.includes("how much")) {
+    return "Your illustrative business balance is AED 248,560.75. This is sample dashboard data, not a connected bank balance.";
+  }
+  if (text.includes("payment") || text.includes("transfer") || text.includes("send")) {
+    return "You can preview an international payment with the Send money button. This demo shows an indicative AED conversion and does not send funds.";
+  }
+  if (text.includes("rate") || text.includes("exchange") || text.includes("currency")) {
+    return "The dashboard shows illustrative mid-market rates for USD, GBP, EUR, and INR. Actual provider rates and fees can differ.";
+  }
+  return "I can summarize the sample cash flow, balance, exchange rates, or explain how to preview a transfer. What would you like to explore?";
+}
+
+document.querySelectorAll("[data-open-modal]").forEach((button) => {
+  button.addEventListener("click", () => openModal(button.dataset.openModal));
+});
+
+document.querySelectorAll(".filter-chip").forEach((button) => {
+  button.addEventListener("click", () => {
+    currentFilter = button.dataset.filter;
+    document.querySelectorAll(".filter-chip").forEach((chip) => chip.classList.toggle("selected", chip === button));
+    renderTransactions();
+  });
+});
+
+document.querySelector("#balance-toggle").addEventListener("click", (event) => {
+  balanceHidden = !balanceHidden;
+  document.querySelector("#balance-value").innerHTML = balanceHidden ? "••••••<span class='decimal'>.••</span>" : "248,560<span class='decimal'>.75</span>";
+  event.currentTarget.setAttribute("aria-label", balanceHidden ? "Show balance" : "Hide balance");
+});
+
+document.querySelector("#amount").addEventListener("input", updateQuote);
+document.querySelector("#currency").addEventListener("change", updateQuote);
+document.querySelector("#payment-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  if (!form.reportValidity()) return;
+  const name = document.querySelector("#beneficiary").value.trim();
+  const amount = Number(document.querySelector("#amount").value);
+  if (!name || !Number.isFinite(amount) || amount <= 0) return;
+  const isSend = modalMode === "send";
+  const currency = document.querySelector("#currency").value;
+  const aed = amount * rates[currency];
+  if (isSend) {
+    transactions.unshift({
+      name, detail: `Demo transfer · ${currency}`, date: "Today", status: "Pending",
+      amount: `− ${formatAed(aed)}`, type: "sent", symbol: name.charAt(0).toUpperCase(),
+      color: "#eaf3ee", ink: "#538878"
+    });
+    currentFilter = "all";
+    document.querySelectorAll(".filter-chip").forEach((chip) => chip.classList.toggle("selected", chip.dataset.filter === "all"));
+    renderTransactions();
+    showToast("Demo transfer preview added. No money was moved.");
+  } else {
+    showToast(`Demo request for ${name} created locally. Nothing was sent.`);
+  }
+  document.querySelector("#modal-backdrop").hidden = true;
+  form.reset();
+  updateQuote();
+});
+
+document.querySelector("#modal-close").addEventListener("click", () => {
+  document.querySelector("#modal-backdrop").hidden = true;
+});
+document.querySelector("#modal-backdrop").addEventListener("click", (event) => {
+  if (event.target === event.currentTarget) event.currentTarget.hidden = true;
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") document.querySelector("#modal-backdrop").hidden = true;
+});
+
+document.querySelector("#assistant-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const input = document.querySelector("#assistant-question");
+  const question = input.value.trim();
+  if (!question) return;
+  addAssistantMessage(question, "user");
+  addAssistantMessage(assistantReply(question), "assistant");
+  input.value = "";
+});
+document.querySelectorAll("[data-ask]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const question = button.dataset.ask;
+    addAssistantMessage(question, "user");
+    addAssistantMessage(assistantReply(question), "assistant");
+  });
+});
+document.querySelectorAll("[data-focus-assistant]").forEach((button) => {
+  button.addEventListener("click", () => {
+    document.querySelector("#assistant-question").focus();
+    document.querySelector("#assistant").scrollIntoView({ behavior: "smooth", block: "center" });
+    document.querySelector("#sidebar").classList.remove("open");
+  });
+});
+document.querySelector("#view-all").addEventListener("click", () => {
+  currentFilter = "all";
+  document.querySelectorAll(".filter-chip").forEach((chip) => chip.classList.toggle("selected", chip.dataset.filter === "all"));
+  renderTransactions();
+  document.querySelector("#transactions").scrollIntoView({ behavior: "smooth", block: "start" });
+});
+document.querySelector("#menu-toggle").addEventListener("click", () => document.querySelector("#sidebar").classList.toggle("open"));
+document.querySelector(".dismiss-tip").addEventListener("click", () => document.querySelector(".tip-card").remove());
+
+renderTransactions();
