@@ -258,15 +258,25 @@
                   <p>Your outgoing payments are <strong>18% lower</strong> than this time last month. Nice work keeping spend in check.</p>
                   <button type="button" class="insight-action" data-ask="How is my cash flow looking this month?">Explore cash flow <span>→</span></button>
                 </div>
+                <section class="statement-upload" aria-label="Analyze a financial statement">
+                  <div class="statement-upload-top">
+                    <span class="upload-icon" aria-hidden="true">↥</span>
+                    <div class="statement-upload-copy"><strong>Ask about your statements</strong><small>Upload a bank export for a quick cash-flow read.</small></div>
+                    <label class="upload-button" for="statement-file">Upload</label>
+                    <input class="sr-only" id="statement-file" type="file" accept=".csv,.ofx,.qfx,.txt,text/csv,text/plain">
+                  </div>
+                  <p class="upload-status" id="upload-status" role="status" aria-live="polite">CSV, OFX, QFX · max 10 MB · analyzed on this device. PDF/photo reading isn’t available in this demo.</p>
+                  <div class="statement-summary" id="statement-summary" hidden></div>
+                </section>
                 <div class="assistant-chat" id="chat-messages">
-                  <div class="chat-row"><span class="chat-avatar">✳</span><div class="chat-bubble">Hi Amira! I can help you understand your cash flow, payments, and business finances. What would you like to know?</div></div>
+                  <div class="chat-row"><span class="chat-avatar">✳</span><div class="chat-bubble">Hi Amira! Ask me to explain a finance term, calculate a margin, or summarize your cash flow. Upload a CSV/OFX bank statement and I can analyze its transactions here in your browser.</div></div>
                 </div>
                 <form class="assistant-input" id="assistant-form">
                   <label class="sr-only" for="assistant-question">Ask Zenda a question</label>
-                  <input id="assistant-question" type="text" placeholder="Ask anything about your finances…" autocomplete="off">
+                  <input id="assistant-question" type="text" placeholder="Try: $100 revenue, $28 profit — margin?" autocomplete="off">
                   <button type="submit" aria-label="Send question">↑</button>
                 </form>
-                <div class="assistant-disclaimer">AI responses use sample data and aren't financial advice.</div>
+                <div class="assistant-disclaimer">Demo assistant · Uploaded data stays in this browser session. Not financial advice.</div>
               </section>
 
               <section class="section-card fx-card" id="payments">

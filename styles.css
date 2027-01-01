@@ -167,6 +167,21 @@ body { font-size: 15px; }
 .modal-description,.form-field label,.form-field input,.form-field select,.submit-payment { font-size: 13px; }
 .quote-box { font-size: 12px; }.quote-box small,.form-disclaimer { font-size: 10px; }
 .toast { font-size: 13px; }
+.statement-upload { margin-top: 11px; padding: 10px; border: 1px solid #e8eee9; border-radius: 7px; background: #fbfcfb; }
+.statement-upload-top { display: flex; align-items: center; gap: 8px; }
+.upload-icon { flex: 0 0 27px; width: 27px; height: 27px; display: grid; place-items: center; border-radius: 7px; background: #edf4ef; color: #39745e; font-size: 16px; }
+.statement-upload-copy { min-width: 0; display: grid; gap: 3px; flex: 1; }
+.statement-upload-copy strong { color: #435149; font-size: 11px; }
+.statement-upload-copy small { color: #89958d; font-size: 9px; line-height: 1.4; }
+.upload-button { flex: 0 0 auto; border: 1px solid #dfe9e1; border-radius: 5px; background: #fff; padding: 6px 9px; color: #39745e; font-size: 10px; font-weight: 700; cursor: pointer; }
+.upload-button:hover { background: #edf5ef; }
+.upload-button:focus-within { outline: 2px solid #5b9370; outline-offset: 2px; }
+.upload-status { margin: 8px 0 0; color: #929d95; font-size: 9px; line-height: 1.45; }
+.statement-upload[aria-busy="true"] .upload-status { color: #39745e; }
+.statement-summary { margin-top: 8px; padding: 8px; border-radius: 5px; background: #edf5ef; color: #396448; font-size: 10px; line-height: 1.5; }
+.statement-summary[hidden] { display: none; }
+.assistant-chat { min-height: 120px; max-height: 260px; }
+@media (max-width: 790px) { .assistant-chat { max-height: 36vh; } }
 @media (max-width: 1100px) { .auth-layout { gap: 34px; grid-template-columns: minmax(0, .8fr) minmax(390px, 1fr); }.auth-art { opacity: .4; right: -7%; } }
 @media (max-width: 760px) {
   .auth-screen { padding: 17px 16px 30px; background: #f7f9f6; }
