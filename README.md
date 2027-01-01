@@ -2,6 +2,8 @@
 
 A responsive, dependency-free dashboard prototype for Dubai-based businesses managing AED and foreign-currency wallet balances, international payment previews, incoming payment requests, and simple finance questions. The sign-up flow includes a five-question discovery survey; a login option provides demo access.
 
+The AED, USD, EUR, and GBP wallet cards are clickable and show each sample balance, an indicative AED equivalent, wallet status, and related demo activity.
+
 ## Run locally
 
 Open `index.html` in a browser, or serve this directory with any static file server. No build step or package installation is needed.

@@ -1,6 +1,7 @@
 "use strict";
 
 const rates = { USD: 3.6725, GBP: 4.6658, EUR: 3.9281, INR: 0.0441 };
+const walletNames = { AED: "UAE dirham", USD: "US dollar", EUR: "Euro", GBP: "British pound" };
 const transactions = [
   { name: "Atlas Digital LLC", detail: "International transfer · USD", date: "24 Jun, 2024", status: "Completed", amount: "− AED 8,450.00", type: "sent", symbol: "A", color: "#e9effb", ink: "#647db3" },
   { name: "Lumen Creative", detail: "Client payment · AED", date: "23 Jun, 2024", status: "Completed", amount: "+ AED 12,800.00", type: "received", symbol: "L", color: "#f7e9ef", ink: "#aa6e87" },
@@ -18,6 +19,7 @@ let balanceHidden = false;
 let toastTimer;
 let authMode = "signup";
 let demoProfile = { name: "Amira", business: "Northstar Studio" };
+let walletDetailTrigger = null;
 
 function setAuthMode(mode) {
   authMode = mode;
@@ -188,6 +190,60 @@ function updateQuote() {
     : "—";
 }
 
+function formatWalletAmount(amount, currency) {
+  return `${Number(amount).toLocaleString("en-AE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${currency}`;
+}
+
+function openWalletDetails(button) {
+  const currency = button.dataset.walletCurrency;
+  const amount = Number(button.dataset.walletAmount);
+  if (!walletNames[currency] || !Number.isFinite(amount) || amount < 0) {
+    showToast("Wallet details are unavailable.");
+    return;
+  }
+  walletDetailTrigger = button;
+  document.querySelector("#wallet-detail-icon").textContent = button.querySelector(".wallet-currency-icon").textContent;
+  document.querySelector("#wallet-detail-title").textContent = `${currency} wallet`;
+  document.querySelector("#wallet-detail-subtitle").textContent = walletNames[currency];
+  document.querySelector("#wallet-detail-amount").textContent = formatWalletAmount(amount, currency);
+  document.querySelector("#wallet-detail-aed").textContent = formatAed(currency === "AED" ? amount : amount * rates[currency]);
+
+  const activityList = document.querySelector("#wallet-activity-list");
+  const activity = transactions.filter((transaction) => transaction.detail.includes(currency)).slice(0, 3);
+  activityList.replaceChildren();
+  if (activity.length === 0) {
+    const emptyMessage = document.createElement("p");
+    emptyMessage.className = "wallet-activity-empty";
+    emptyMessage.textContent = "No sample activity for this wallet yet.";
+    activityList.append(emptyMessage);
+  } else {
+    activity.forEach((transaction) => {
+      const row = document.createElement("div");
+      row.className = "wallet-activity-row";
+      const description = document.createElement("span");
+      description.className = "wallet-activity-name";
+      const name = document.createElement("strong");
+      name.textContent = transaction.name;
+      const date = document.createElement("small");
+      date.textContent = `${transaction.status} · ${transaction.date}`;
+      const value = document.createElement("span");
+      value.className = "wallet-activity-amount";
+      value.textContent = transaction.amount;
+      description.append(name, date);
+      row.append(description, value);
+      activityList.append(row);
+    });
+  }
+  document.querySelector("#wallet-detail-backdrop").hidden = false;
+  document.querySelector("#wallet-detail-close").focus();
+}
+
+function closeWalletDetails() {
+  document.querySelector("#wallet-detail-backdrop").hidden = true;
+  if (walletDetailTrigger?.isConnected) walletDetailTrigger.focus();
+  walletDetailTrigger = null;
+}
+
 function openModal(mode) {
   modalMode = mode;
   const isSend = mode === "send";
@@ -297,8 +353,18 @@ document.querySelector("#modal-close").addEventListener("click", () => {
 document.querySelector("#modal-backdrop").addEventListener("click", (event) => {
   if (event.target === event.currentTarget) event.currentTarget.hidden = true;
 });
+document.querySelectorAll(".wallet-card").forEach((button) => {
+  button.addEventListener("click", () => openWalletDetails(button));
+});
+document.querySelector("#wallet-detail-close").addEventListener("click", closeWalletDetails);
+document.querySelector("#wallet-detail-backdrop").addEventListener("click", (event) => {
+  if (event.target === event.currentTarget) closeWalletDetails();
+});
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") document.querySelector("#modal-backdrop").hidden = true;
+  if (event.key === "Escape") {
+    document.querySelector("#modal-backdrop").hidden = true;
+    closeWalletDetails();
+  }
 });
 
 document.querySelector("#assistant-form").addEventListener("submit", (event) => {
